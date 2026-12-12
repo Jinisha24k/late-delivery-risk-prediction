@@ -7,6 +7,13 @@ The main aim is to predict whether an order is at risk of late delivery based on
 
 I have used a Random Forest Classifier to make predictions and Streamlit to create an interactive dashboard.
 
+## Live Demo
+
+Try the application here:
+
+[Late Delivery Risk Prediction – Live App](https://late-delivery-risk-prediction-s3p3eokeqwgz9sua8mpcdn.streamlit.app/)
+
+
 ## Project Objectives
 - Predict late delivery risk.
 - Understand patterns related to late deliveries.
@@ -30,6 +37,24 @@ I have used a Random Forest Classifier to make predictions and Streamlit to crea
 - Streamlit
 - Jupyter Notebook
 
+## Project Structure
+
+late_delivery_risk_prediction/
+│
+├── models/
+│   ├── late_delivery_rf_model_final.pkl
+│   └── preprocessor.pkl
+│
+├── notebooks/
+│   ├── 01_Data_Exploration.ipynb
+│   └── 02_Data_Preprocessing.ipynb
+│
+├── app.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+
+
 ## Models Used
 I experimented with different Machine Learning models:
 
@@ -52,6 +77,14 @@ The original Random Forest model was selected as the final model.
 | F1 Score | 70.73% |
 | ROC-AUC | 76.68% |
 
+## Model Selection
+
+Different Machine Learning models were evaluated using Accuracy, Precision, Recall, F1 Score and ROC-AUC.
+
+The Original Random Forest model was selected as the final model because it achieved the highest Recall and F1 Score among the evaluated models.
+
+This model provides a balance between identifying late delivery risks and overall prediction performance.
+
 ## Dashboard Features
 - Enter order details.
 - Predict late delivery risk.
@@ -61,9 +94,39 @@ The original Random Forest model was selected as the final model.
 
 ## How to Run
 
-1. Clone this repository.
-2. Install the required libraries.
-3. Run the following command:
+## How to Run Locally
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Jinisha24k/late-delivery-risk-prediction.git
+```
+
+2. Navigate to the project folder:
+
+```bash
+cd late-delivery-risk-prediction
+```
+
+3. Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+4. Activate the virtual environment (Windows):
+
+```bash
+.venv\Scripts\activate
+```
+
+5. Install the required libraries:
+
+```bash
+pip install -r requirements.txt
+```
+
+6.Run the Streamlit application:
 
 ```bash
 streamlit run app.py
