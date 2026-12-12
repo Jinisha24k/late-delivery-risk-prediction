@@ -14,11 +14,16 @@ st.set_page_config(
 if "form_version" not in st.session_state:
     st.session_state.form_version = 0
 
-# Load Model and Preprocessor
-try:
-    #model = joblib.load("models/late_delivery_rf_model.pkl")
+@st.cache_resource
+def load_model():
     model = joblib.load("models/late_delivery_rf_model_final.pkl")
     preprocessor = joblib.load("models/preprocessor.pkl")
+
+    return model, preprocessor
+
+# Load Model and Preprocessor
+try:
+    model, preprocessor = load_model()
 
 except FileNotFoundError:
     st.error("Model files not found! Please check the models folder.")
